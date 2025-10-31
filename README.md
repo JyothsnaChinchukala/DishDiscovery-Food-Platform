@@ -1,70 +1,233 @@
-# Getting Started with Create React App
+# 🍽️ DishDiscovery - Full Stack Food Delivery Platform
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, full-stack food delivery application built with React, Node.js, and AWS services. This platform connects food lovers with local chefs, offering a seamless ordering experience with real-time cart management and secure authentication.
 
-## Available Scripts
+## 🚀 Features
 
-In the project directory, you can run:
+### Customer Features
 
-### `npm start`
+- **Browse Food Items**: Discover delicious dishes from local chefs
+- **Interactive Cart**: Add, edit, and remove items with real-time updates
+- **Secure Authentication**: AWS Cognito integration for user management
+- **Responsive Design**: Optimized for mobile and desktop experiences
+- **Protected Routes**: Secure access to user-specific features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Chef Portal
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **Chef Dashboard**: Comprehensive management interface for food vendors
+- **Item Management**: Add, edit, and delete food offerings
+- **Image Upload**: AWS S3 integration for food photography
+- **Real-time Updates**: Instant synchronization across the platform
 
-### `npm test`
+### Technical Highlights
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **Serverless Architecture**: AWS Lambda functions for scalable backend operations
+- **Cloud Database**: AWS RDS MySQL for reliable data persistence
+- **JWT Authentication**: Secure token-based user sessions
+- **RESTful API**: Well-structured backend with Express.js
+- **Modern UI**: TailwindCSS with Framer Motion animations
 
-### `npm run build`
+## 🛠️ Tech Stack
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Frontend
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- **React 18** - Modern React with hooks and context
+- **React Router DOM** - Client-side routing
+- **TailwindCSS** - Utility-first CSS framework
+- **Framer Motion** - Smooth animations and transitions
+- **AWS Cognito** - Authentication and user management
+- **JWT Decode** - Token validation and user session management
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Backend
 
-### `npm run eject`
+- **Node.js & Express** - Server-side runtime and framework
+- **MySQL2** - Database connectivity
+- **AWS SDK** - Cloud services integration
+- **JWT** - Secure authentication tokens
+- **Multer** - File upload handling during development
+- **CORS** - Cross-origin resource sharing
+- **Bcrypt** - Password hashing and security
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### AWS Services
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- **Lambda** - Serverless functions for cart and chef operations
+- **RDS (MySQL)** - Managed relational database
+- **S3** - Object storage for images
+- **Cognito** - User authentication and management
+- **API Gateway** - RESTful API management
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 📁 Project Structure
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```
+dishdiscovery/
+├── dishdiscovery-frontend/          # React frontend application
+│   ├── src/
+│   │   ├── api/                     # API service functions
+│   │   ├── CartPage/                # Shopping cart components
+│   │   ├── ChefPortalPage/          # Chef dashboard and workspace
+│   │   ├── ContextAPI/              # React context for state management
+│   │   ├── HomePage/                # Main landing page components
+│   │   ├── LoginPage/               # Authentication components
+│   │   └── NavBar/                  # Navigation components
+│   └── public/Images/               # Static assets and food images
+│
+├── dishdiscovery-backend/           # Express.js backend server
+│   ├── src/
+│   │   ├── config/                  # Database configuration
+│   │   ├── controllers/             # Route controllers
+│   │   ├── lambdas/                 # AWS Lambda functions
+│   │   ├── middlewares/             # Custom middleware
+│   │   ├── routes/                  # API route definitions
+│   │   └── utils/                   # Utility functions
+│   └── server.js                    # Main server entry point
+```
 
-## Learn More
+## 🔧 Installation & Setup
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Prerequisites
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- Node.js (v16 or higher)
+- npm or yarn
+- AWS Account with configured services
+- MySQL database
 
-### Code Splitting
+### 1. Clone the Repository
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```bash
+git clone https://github.com/yourusername/dishdiscovery.git
+cd dishdiscovery
+```
 
-### Analyzing the Bundle Size
+### 2. Backend Setup
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```bash
+cd dishdiscovery-backend
+npm install
 
-### Making a Progressive Web App
+# Create and configure environment variables
+cp .env.example .env
+# Edit .env with your database and AWS credentials
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### 3. Frontend Setup
 
-### Advanced Configuration
+```bash
+cd ../dishdiscovery-frontend
+npm install
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### 4. Environment Configuration
 
-### Deployment
+Create a `.env` file in the backend directory:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+```env
+DB_HOST=your-rds-endpoint.amazonaws.com
+DB_PORT=3306
+DB_USER=your-db-username
+DB_PASSWORD=your-db-password
+DB_NAME=your-database-name
 
-### `npm run build` fails to minify
+S3_BUCKET=your-s3-bucket-name
+REGION=us-east-1
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+PORT=8000
+```
+
+### 5. Start Development Servers
+
+Backend:
+
+```bash
+cd dishdiscovery-backend
+npm run dev
+```
+
+Frontend:
+
+```bash
+cd dishdiscovery-frontend
+npm start
+```
+
+The application will be available at:
+
+- Frontend: `http://localhost:3000`
+- Backend API: `http://localhost:8000`
+
+## 🚀 Deployment
+
+### Backend Deployment
+
+- Deploy Express server to AWS EC2 or Elastic Beanstalk
+- Configure Lambda functions for serverless operations
+- Set up API Gateway for production endpoints
+
+### Frontend Deployment
+
+- Build production bundle: `npm run build`
+- Deploy to AWS S3 + CloudFront for global CDN
+- Configure custom domain with Route 53
+
+## 🔐 Security Features
+
+- **JWT Authentication**: Secure token-based user sessions
+- **Protected Routes**: Client-side route protection
+- **AWS Cognito**: Enterprise-grade user management
+- **Environment Variables**: Sensitive data protection
+- **CORS Configuration**: Controlled cross-origin access
+
+## 🎯 Key Learning Outcomes
+
+This project demonstrates:
+
+- **Full-Stack Development**: End-to-end application architecture
+- **Cloud Integration**: Practical AWS services implementation
+- **Modern React Patterns**: Hooks, Context API, and component composition
+- **RESTful API Design**: Well-structured backend architecture
+- **Authentication Flows**: Secure user management systems
+- **Responsive Design**: Mobile-first development approach
+
+## 📝 API Endpoints
+
+### Food Items
+
+- `GET /api/foods` - Retrieve all food items
+- `POST /api/foods` - Create new food item (Chef only)
+
+### Cart Management
+
+- `GET /api/cart` - Get user's cart items
+- `POST /api/cart` - Add item to cart
+- `PUT /api/cart/:id` - Update cart item
+- `DELETE /api/cart/:id` - Remove cart item
+
+### Chef Portal
+
+- `GET /api/chef/items` - Get chef's food items
+- `POST /api/chef/items` - Add new food item
+- `PUT /api/chef/items/:id` - Update food item
+- `DELETE /api/chef/items/:id` - Delete food item
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 👨‍💻 Author
+
+**Jyothsna Chinchukala**
+
+- Portfolio: https://d2zddpwuwxpr3d.cloudfront.net
+- LinkedIn: www.linkedin.com/in/jyothsna29
+- Email: jyothsnacjr436@gmail.com
+
+---
+
+⭐ If you found this project helpful, please give it a star on GitHub!

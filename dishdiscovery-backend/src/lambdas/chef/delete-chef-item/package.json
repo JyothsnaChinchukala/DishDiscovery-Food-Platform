@@ -1,0 +1,11 @@
+{
+  "name": "delete-chef-item",
+  "version": "1.0.0",
+  "description": "Lambda to delete a chef item",
+  "main": "handler.js",
+  "type": "commonjs",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.920.0",
+    "mysql2": "^3.15.3"
+  }
+}

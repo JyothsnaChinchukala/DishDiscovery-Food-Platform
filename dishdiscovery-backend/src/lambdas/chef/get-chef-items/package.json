@@ -1,0 +1,10 @@
+{
+  "name": "get-chef-items",
+  "version": "1.0.0",
+  "description": "Lambda to return chef's food items",
+  "main": "handler.js",
+  "type": "commonjs",
+  "dependencies": {
+    "mysql2": "^3.15.3"
+  }
+}
